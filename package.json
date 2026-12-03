@@ -1,0 +1,39 @@
+{
+  "name": "collection-showcase",
+  "private": true,
+  "version": "1.0.0",
+  "description": "收藏展示櫃：Eason 的個人線上收藏展覽（靜態站，GitHub Pages）",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run check:content && vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "check:content": "node scripts/check-content.mjs",
+    "make:placeholders": "node scripts/make-placeholder-glb.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-tc": "^5.3.1",
+    "@fontsource/noto-serif-tc": "^5.3.1",
+    "@google/model-viewer": "^4.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.0",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.7",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.1",
+    "yaml": "^2.9.1"
+  }
+}

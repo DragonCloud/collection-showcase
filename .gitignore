@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.local
+.env
+.env.*
+.DS_Store
+# 原始拍照與未壓縮模型請留在本機，不要提交
+raw/
+originals/
+*.blend
+*.fbx
+*.obj
