@@ -9,8 +9,15 @@ export const items: ExhibitItem[] = allItems;
 
 const isPublic = (i: ExhibitItem) => i.visibility === 'public';
 
+// 真實展件排在示例（id 以 sample- 開頭）之前；其餘維持原本（日期）順序
+const isSample = (i: ExhibitItem) => i.id.startsWith('sample-');
+const realFirst = <T extends ExhibitItem>(list: T[]): T[] => [
+  ...list.filter((i) => !isSample(i)),
+  ...list.filter(isSample),
+];
+
 export function listed<T extends ExhibitItem = ExhibitItem>(section: Section): T[] {
-  return items.filter((i) => i.section === section && isPublic(i)) as T[];
+  return realFirst(items.filter((i) => i.section === section && isPublic(i)) as T[]);
 }
 
 export const publicMedals = (): MedalItem[] => listed<MedalItem>('medals');
@@ -24,7 +31,7 @@ export function findItem<T extends ExhibitItem>(section: Section, id: string | u
 
 /** 首頁精選 2–6 件：獎牌為主，可含 Kai；只取 public */
 export function featured(): ExhibitItem[] {
-  const pool = items.filter((i) => isPublic(i) && i.featured && i.section !== 'collectibles');
+  const pool = realFirst(items.filter((i) => isPublic(i) && i.featured && i.section !== 'collectibles'));
   const medals = pool.filter((i) => i.section === 'medals');
   const others = pool.filter((i) => i.section !== 'medals');
   let picked = [...medals.slice(0, 4), ...others.slice(0, 2)];
