@@ -1,7 +1,7 @@
 ---
 id: 2026-lava-dapeng-bay
 section: medals
-name: 2026 LAVA 大鵬灣鐵人賽
+name: 2026 LAVA 大鵬灣
 subtitle: 2026 屏東 LAVA 大鵬灣・標準鐵人
 event: 2026 LAVA 大鵬灣鐵人賽
 series: LAVA
