@@ -15,9 +15,15 @@ function DefinitionList({ rows }: { rows: [string, string | undefined][] }) {
   return (
     <dl className="mt-4 divide-y divide-line/60 border-y border-line/60">
       {visible.map(([k, v]) => (
-        <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-4 py-3 text-sm sm:grid-cols-[7.5rem_1fr]">
+        <div key={k} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 py-3 text-sm sm:grid-cols-[7.5rem_minmax(0,1fr)]">
           <dt className="tracking-widest text-paper-mute">{k}</dt>
-          <dd className={k === '完賽成績' || k.startsWith('游泳') || k === '單車' || k === '跑步' || k === 'T1' || k === 'T2' ? 'font-serif text-lg tabular-nums text-gold' : 'text-paper'}>
+          <dd
+            className={
+              (k === '完賽成績' || k === '游泳' || k === '單車' || k === '跑步' || k === 'T1' || k === 'T2'
+                ? 'font-serif text-lg tabular-nums text-gold'
+                : 'text-paper') + ' min-w-0 break-words'
+            }
+          >
             {v}
           </dd>
         </div>
