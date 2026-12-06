@@ -4,11 +4,16 @@ section: medals
 name: 我的第一場鐵人三項比賽
 subtitle: 2019 台東 Challenge Taiwan・標準鐵人
 event: 2019 Challenge Taiwan 台東
+series: Challenge Taiwan
 date: 2019-04-28
 location: 台東
+venue: 活水湖
 sport: triathlon
 distance: 標準鐵人 51.5K
 finishTime: "3:20:19"
+bib: "#1476"
+milestones:
+  - 第一場三鐵
 photos:
   - /media/medals/2019-challenge-taiwan/front.webp
   - /media/medals/2019-challenge-taiwan/back.webp
@@ -23,7 +28,23 @@ tags:
   - 鐵人三項
   - 第一場
   - 台東
+weather:
+  temperature: 比賽時 26.1→29.1°C（全天 24.7–31.9°C）
+  humidity: 80%→68%（全天均 76%）
+  wind: 幾乎無風 0.1–1.7 m/s，全天盛行南風、最大陣風 5.4 m/s
+  precipitation: 比賽時段 0 mm（全天 1.7 mm，凌晨與深夜）
+  summary: 多雲時晴、悶熱，UV 最高 11.28，日照 8.1 h
+  sourceUrl: https://codis.cwa.gov.tw/StationData
+  sourceLabel: 中央氣象署 CODiS
+  stationNote: 測站為氣象署臺東站（467660，臺東市區），非活水湖現場。
+  hours:
+    - { time: "07:00", temperature: "26.1", humidity: "80", wind: "西北西 0.6", gust: "2.6", precipitation: "0", cloud: "—" }
+    - { time: "08:00", temperature: "27.3", humidity: "75", wind: "北 0.1", gust: "2.1", precipitation: "0", cloud: "8" }
+    - { time: "09:00", temperature: "28.5", humidity: "74", wind: "東南 1.6", gust: "2.9", precipitation: "0", cloud: "8" }
+    - { time: "10:00", temperature: "29.1", humidity: "68", wind: "南南東 1.7", gust: "3.6", precipitation: "0", cloud: "7" }
+    - { time: "11:00", temperature: "29.4", humidity: "69", wind: "東南 1.1", gust: "4.8", precipitation: "0", cloud: "10" }
 ---
+
 
 完賽 3:20:19。這是我的第一場鐵人三項，下面是心得的幾個重點：
 

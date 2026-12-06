@@ -29,7 +29,8 @@ const KNOWN_KEYS = new Set([
   'visibility', 'featured', 'tags', 'notionUrl',
   // 獎牌
   'event', 'location', 'sport', 'distance', 'finishTime',
-  // 收藏品（v2 預留）
+  'venue', 'bib', 'milestones', 'splits', 'weather',
+  // 收藏品（v2 預留）；series 也給獎牌當賽事系列用
   'maker', 'series',
   // Kai 作品
   'medium', 'size',
@@ -69,6 +70,42 @@ function toStr(v) {
   const s = String(v).trim();
   return s === '' ? undefined : s;
 }
+
+function pickStrFields(obj, allowed) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return undefined;
+  const out = {};
+  for (const k of allowed) {
+    const v = toStr(obj[k]);
+    if (v) out[k] = v;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+function normalizeSplits(raw) {
+  return pickStrFields(raw, ['swim', 't1', 'bike', 't2', 'run']);
+}
+
+function normalizeWeather(raw) {
+  const base = pickStrFields(raw, [
+    'temperature', 'humidity', 'wind', 'precipitation', 'summary',
+    'sourceUrl', 'sourceLabel', 'stationNote',
+  ]);
+  const hours = Array.isArray(raw?.hours)
+    ? raw.hours
+        .map((h) => {
+          const time = toStr(h?.time);
+          if (!time) return undefined;
+          return {
+            time,
+            ...pickStrFields(h, ['temperature', 'humidity', 'wind', 'gust', 'precipitation', 'cloud']),
+          };
+        })
+        .filter(Boolean)
+    : undefined;
+  if (!base && !(hours && hours.length)) return undefined;
+  return { ...(base ?? {}), ...(hours && hours.length ? { hours } : {}) };
+}
+
 
 function normalizeSitePath(p) {
   const s = toStr(p);
@@ -226,6 +263,12 @@ export function loadContent() {
           sport: SPORTS.includes(sport) ? sport : 'other',
           distance: toStr(fm.distance),
           finishTime: toStr(fm.finishTime),
+          series: toStr(fm.series),
+          venue: toStr(fm.venue),
+          bib: toStr(fm.bib),
+          milestones: (Array.isArray(fm.milestones) ? fm.milestones : []).map(toStr).filter(Boolean),
+          splits: normalizeSplits(fm.splits),
+          weather: normalizeWeather(fm.weather),
         });
         if (typeof fm.finishTime === 'number') {
           warn('finishTime 被解析成數字，請用引號包起來，例如 "2:48:13"');

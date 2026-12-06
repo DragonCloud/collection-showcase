@@ -28,6 +28,36 @@ interface BaseItem {
   body: string;
 }
 
+export interface MedalSplits {
+  swim?: string;
+  t1?: string;
+  bike?: string;
+  t2?: string;
+  run?: string;
+}
+
+export interface WeatherHour {
+  time: string;
+  temperature?: string;
+  humidity?: string;
+  wind?: string;
+  gust?: string;
+  precipitation?: string;
+  cloud?: string;
+}
+
+export interface RaceWeather {
+  temperature?: string;
+  humidity?: string;
+  wind?: string;
+  precipitation?: string;
+  summary?: string;
+  sourceUrl?: string;
+  sourceLabel?: string;
+  stationNote?: string;
+  hours?: WeatherHour[];
+}
+
 export interface MedalItem extends BaseItem {
   section: 'medals';
   event?: string;
@@ -35,6 +65,16 @@ export interface MedalItem extends BaseItem {
   sport: Sport;
   distance?: string;
   finishTime?: string;
+  /** 賽事系列，例如 Challenge Taiwan */
+  series?: string;
+  /** 會場，例如活水湖 */
+  venue?: string;
+  /** 號碼布 */
+  bib?: string;
+  /** 里程碑（例如第一場三鐵、成為鐵人） */
+  milestones?: string[];
+  splits?: MedalSplits;
+  weather?: RaceWeather;
 }
 
 /** 下一座展櫃（v2）：結構先就緒，v1 不放內容 */
