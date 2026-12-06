@@ -10,3 +10,11 @@ originals/
 *.blend
 *.fbx
 *.obj
+# 私有中介檔與原圖：work/、*RAW_PRIVATE*、巢狀 src/ 原圖（如 batch-*/src）任何層級都不提交
+work/
+**/work/
+*RAW_PRIVATE*
+**/src/
+# 根目錄 /src/ 是 Vite/React App 原始碼，必須維持可追蹤、可 git add
+!/src/
+!/src/**
