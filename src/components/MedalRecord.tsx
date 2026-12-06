@@ -80,7 +80,7 @@ function WeatherBlock({ weather }: { weather: RaceWeather }) {
       <DefinitionList rows={rows} />
 
       {hours.length > 0 && (
-        <div className="mt-5 overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
+        <div className="mt-5 w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain [-webkit-overflow-scrolling:touch]">
           <table className="w-full min-w-[32rem] border-collapse text-left text-xs sm:text-sm">
             <caption className="sr-only">比賽時段逐時觀測</caption>
             <thead>

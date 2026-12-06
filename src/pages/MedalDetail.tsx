@@ -29,7 +29,7 @@ export default function MedalDetail() {
           <ExhibitStage item={medal} />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <p className="label-caps">第一櫃 · 獎牌</p>
           <h1 className="mt-3 text-3xl text-paper sm:text-4xl">{medal.name}</h1>
           {medal.subtitle && <p className="mt-2 text-paper-dim">{medal.subtitle}</p>}
