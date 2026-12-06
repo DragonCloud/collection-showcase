@@ -166,7 +166,7 @@ export default function Medals() {
                         <span className="block text-xs tabular-nums text-paper-mute">
                           {shortMonthDay(m.date) || '—'} · {SPORT_LABELS[m.sport]}
                         </span>
-                        <span className="text-sm text-paper-dim group-hover:text-gold">{m.name}</span>
+                        <span className="text-balance break-keep text-sm text-paper-dim group-hover:text-gold">{m.name}</span>
                       </Link>
                     </li>
                   ))}

@@ -1,8 +1,8 @@
 ---
 id: 2020-challenge-taiwan-226
 section: medals
-name: 成為鐵人的那一天
-subtitle: 我的第一場 226・2020 台東 Challenge Taiwan
+name: 2020 Challenge Taiwan 226
+subtitle: 成為鐵人的那一天・我的第一場 226・2020 台東 Challenge Taiwan
 event: 2020 Challenge Taiwan 台東 226K
 series: Challenge Taiwan
 date: 2020-11-14

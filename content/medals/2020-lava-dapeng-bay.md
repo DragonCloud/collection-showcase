@@ -1,7 +1,7 @@
 ---
 id: 2020-lava-dapeng-bay
 section: medals
-name: 2020 LAVA 大鵬灣
+name: 2020 LAVA 大鵬灣 51.5
 subtitle: 2020 屏東 LAVA 富邦金控 大鵬灣・標準鐵人
 event: 2020 LAVA 富邦金控 屏東大鵬灣
 series: LAVA

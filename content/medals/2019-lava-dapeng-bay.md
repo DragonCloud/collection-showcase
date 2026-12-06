@@ -1,7 +1,7 @@
 ---
 id: 2019-lava-dapeng-bay
 section: medals
-name: 2019 LAVA 大鵬灣
+name: 2019 LAVA 大鵬灣 51.5
 subtitle: 2019 屏東 LAVA GARMIN 大鵬灣・標準鐵人
 event: 2019 LAVA GARMIN 屏東大鵬灣
 series: LAVA

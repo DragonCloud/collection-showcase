@@ -31,7 +31,7 @@ export default function MedalDetail() {
 
         <div className="min-w-0">
           <p className="label-caps">第一櫃 · 獎牌</p>
-          <h1 className="mt-3 text-3xl text-paper sm:text-4xl">{medal.name}</h1>
+          <h1 className="mt-3 text-balance break-keep text-3xl text-paper sm:text-4xl">{medal.name}</h1>
           {medal.subtitle && <p className="mt-2 text-paper-dim">{medal.subtitle}</p>}
 
           <MedalRecord medal={medal} />

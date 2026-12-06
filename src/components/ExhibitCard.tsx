@@ -42,7 +42,7 @@ export default function ExhibitCard({
       </div>
       <div className={size === 'sm' ? 'pt-3' : 'pt-4'}>
         <H
-          className={`font-serif text-paper transition-colors group-hover:text-gold ${
+          className={`text-balance break-keep font-serif text-paper transition-colors group-hover:text-gold ${
             size === 'sm' ? 'text-sm' : 'text-base sm:text-lg'
           }`}
         >

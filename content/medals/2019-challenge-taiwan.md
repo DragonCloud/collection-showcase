@@ -1,8 +1,8 @@
 ---
 id: 2019-challenge-taiwan
 section: medals
-name: 我的第一場鐵人三項比賽
-subtitle: 2019 台東 Challenge Taiwan・標準鐵人
+name: 2019 Challenge Taiwan 51.5
+subtitle: 我的第一場鐵人三項・2019 台東 Challenge Taiwan・標準鐵人
 event: 2019 Challenge Taiwan 台東
 series: Challenge Taiwan
 date: 2019-04-28
