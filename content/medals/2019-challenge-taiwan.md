@@ -14,6 +14,17 @@ finishTime: "3:20:19"
 bib: "#1476"
 milestones:
   - 第一場三鐵
+splits:
+  swim: "00:42:03"
+  t1: "00:04:21"
+  bike: "01:26:01"
+  t2: "00:04:24"
+  run: "01:03:27"
+overallRank: "244/1451"
+ageGroup: "35-39"
+ageGroupRank: "40/186"
+overallPR: 83
+ageGroupPR: 78
 photos:
   - /media/medals/2019-challenge-taiwan/front.webp
   - /media/medals/2019-challenge-taiwan/back.webp

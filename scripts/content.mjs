@@ -30,6 +30,7 @@ const KNOWN_KEYS = new Set([
   // 獎牌
   'event', 'location', 'sport', 'distance', 'finishTime',
   'venue', 'bib', 'milestones', 'splits', 'weather',
+  'overallRank', 'ageGroup', 'ageGroupRank', 'overallPR', 'ageGroupPR', 'personalBest',
   // 收藏品（v2 預留）；series 也給獎牌當賽事系列用
   'maker', 'series',
   // Kai 作品
@@ -69,6 +70,12 @@ function toStr(v) {
   if (v === null || v === undefined) return undefined;
   const s = String(v).trim();
   return s === '' ? undefined : s;
+}
+
+function toNum(v) {
+  if (v === null || v === undefined || v === '') return undefined;
+  const n = typeof v === 'number' ? v : Number(String(v).trim());
+  return Number.isFinite(n) ? n : undefined;
 }
 
 function pickStrFields(obj, allowed) {
@@ -269,6 +276,12 @@ export function loadContent() {
           milestones: (Array.isArray(fm.milestones) ? fm.milestones : []).map(toStr).filter(Boolean),
           splits: normalizeSplits(fm.splits),
           weather: normalizeWeather(fm.weather),
+          overallRank: toStr(fm.overallRank),
+          ageGroup: toStr(fm.ageGroup),
+          ageGroupRank: toStr(fm.ageGroupRank),
+          overallPR: toNum(fm.overallPR),
+          ageGroupPR: toNum(fm.ageGroupPR),
+          personalBest: fm.personalBest === true ? true : undefined,
         });
         if (typeof fm.finishTime === 'number') {
           warn('finishTime 被解析成數字，請用引號包起來，例如 "2:48:13"');

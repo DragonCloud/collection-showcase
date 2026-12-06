@@ -74,6 +74,18 @@ export interface MedalItem extends BaseItem {
   /** 里程碑（例如第一場三鐵、成為鐵人） */
   milestones?: string[];
   splits?: MedalSplits;
+  /** 總名次，例如 244/1451 */
+  overallRank?: string;
+  /** 分組，例如 35-39 */
+  ageGroup?: string;
+  /** 分組名次，例如 40/186 */
+  ageGroupRank?: string;
+  /** 總 PR（百分位） */
+  overallPR?: number;
+  /** 分組 PR（百分位） */
+  ageGroupPR?: number;
+  /** 該距離完賽個人最佳 */
+  personalBest?: boolean;
   weather?: RaceWeather;
 }
 

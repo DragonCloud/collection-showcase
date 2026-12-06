@@ -43,7 +43,12 @@ function RecordBlock({ medal }: { medal: MedalItem }) {
     ['運動類型', SPORT_LABELS[medal.sport]],
     ['項目', medal.distance],
     ...splitRows,
-    ['完賽成績', medal.finishTime],
+    ['完賽成績', medal.finishTime && medal.personalBest ? `${medal.finishTime}（個人最佳）` : medal.finishTime],
+    ['總名次', medal.overallRank],
+    ['分組', medal.ageGroup],
+    ['分組名次', medal.ageGroupRank],
+    ['總PR', medal.overallPR != null ? String(medal.overallPR) : undefined],
+    ['分組PR', medal.ageGroupPR != null ? String(medal.ageGroupPR) : undefined],
     ['號碼布', medal.bib],
   ];
 
