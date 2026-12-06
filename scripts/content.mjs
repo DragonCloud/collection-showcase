@@ -30,7 +30,7 @@ const KNOWN_KEYS = new Set([
   // 獎牌
   'event', 'location', 'sport', 'distance', 'finishTime',
   'venue', 'bib', 'milestones', 'splits', 'weather',
-  'overallRank', 'ageGroup', 'ageGroupRank', 'overallPR', 'ageGroupPR', 'personalBest',
+  'personalBest',
   // 收藏品（v2 預留）；series 也給獎牌當賽事系列用
   'maker', 'series',
   // Kai 作品
@@ -276,11 +276,6 @@ export function loadContent() {
           milestones: (Array.isArray(fm.milestones) ? fm.milestones : []).map(toStr).filter(Boolean),
           splits: normalizeSplits(fm.splits),
           weather: normalizeWeather(fm.weather),
-          overallRank: toStr(fm.overallRank),
-          ageGroup: toStr(fm.ageGroup),
-          ageGroupRank: toStr(fm.ageGroupRank),
-          overallPR: toNum(fm.overallPR),
-          ageGroupPR: toNum(fm.ageGroupPR),
           personalBest: fm.personalBest === true ? true : undefined,
         });
         if (typeof fm.finishTime === 'number') {

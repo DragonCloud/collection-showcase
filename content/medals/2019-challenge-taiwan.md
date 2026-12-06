@@ -20,11 +20,6 @@ splits:
   bike: "01:26:01"
   t2: "00:04:24"
   run: "01:03:27"
-overallRank: "244/1451"
-ageGroup: "35-39"
-ageGroupRank: "40/186"
-overallPR: 83
-ageGroupPR: 78
 photos:
   - /media/medals/2019-challenge-taiwan/front.webp
   - /media/medals/2019-challenge-taiwan/back.webp

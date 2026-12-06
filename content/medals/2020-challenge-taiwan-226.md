@@ -20,11 +20,6 @@ splits:
   bike: "6:32:23"
   t2: "00:17:02"
   run: "6:23:57"
-overallRank: "214/425"
-ageGroup: "35-39"
-ageGroupRank: "39/81"
-overallPR: 50
-ageGroupPR: 52
 personalBest: true
 photos:
   - /media/medals/2020-challenge-taiwan-226/front.webp

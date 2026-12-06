@@ -7,7 +7,7 @@ Eason 的個人線上收藏展覽：公開展覽站，不是商店，也不是�
 - 技術：Vite + React + TypeScript + Tailwind CSS + React Router，`@google/model-viewer` 做 3D 展位
 - 純靜態站：沒有後端、沒有帳號、沒有金鑰、沒有付費服務
 
-> **v1 內容全部是示例**：8 面虛構獎牌（7 面 public、1 面 unlisted 示範）與 2 件 Kai 示例作品，名稱都標了「示例」。圖片是程式繪製的幾何圖，成績、日期都是假資料。正式上線前請換成真實內容並刪除示例（見下方「替換示例內容」）。
+> 獎牌櫃目前展出真實完賽獎牌。Kai 區仍有示例作品，之後會再換成真實內容（見下方「替換示例內容」）。
 
 ---
 
@@ -152,7 +152,7 @@ tags:
 ### 可見性
 
 - `public`：正常出現在列表、首頁精選、統計、相關推薦、sitemap。
-- `unlisted`：只有直接打開網址看得到；不出現在任何列表、導覽、精選、統計、相關推薦與 sitemap，頁面加上 `noindex`。示例中的「示例：不公開列出的獎牌（unlisted）」就是這種，網址為 `/medals/sample-standard-triathlon-2022/`。
+- `unlisted`：只有直接打開網址看得到；不出現在任何列表、導覽、精選、統計、相關推薦與 sitemap，頁面加上 `noindex`。
 - `hidden`：完全不打包進網站（直接打網址也是 404）。
 
 ### 獎牌統計規則
@@ -216,11 +216,12 @@ v1 不包含照片轉 3D 的生成工具或上傳後端，這部分在網站之�
 
 ## 替換示例內容
 
-正式上線前：
+獎牌櫃的示例獎牌已移除，目前只展出真實完賽獎牌。
 
-1. 刪除 `content/medals/sample-*.md` 與 `public/media/medals/sample-*/`。
-2. 刪除 `content/kai/sample-*.md` 與 `public/media/kai/sample-*/`。
-3. 依上面的範本新增真實內容，執行 `npm run build` 確認通過。
+Kai 區若要換成真實作品：
+
+1. 刪除 `content/kai/sample-*.md` 與 `public/media/kai/sample-*/`。
+2. 依上面的範本新增真實內容，執行 `npm run build` 確認通過。
 
 （獎牌櫃至少要有一面 public 獎牌，首頁的獎牌櫃入口才會有封面圖。）
 

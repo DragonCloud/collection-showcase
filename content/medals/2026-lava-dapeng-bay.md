@@ -18,11 +18,6 @@ splits:
   bike: "01:23:25"
   t2: "00:04:07"
   run: "01:17:43"
-overallRank: "647/1058"
-ageGroup: "40-44"
-ageGroupRank: "86/134"
-overallPR: 39
-ageGroupPR: 36
 photos:
   - /media/medals/2026-lava-dapeng-bay/front.webp
   - /media/medals/2026-lava-dapeng-bay/back.webp
