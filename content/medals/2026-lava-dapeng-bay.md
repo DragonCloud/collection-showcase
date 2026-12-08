@@ -35,16 +35,16 @@ tags:
 weather:
   temperature: 比賽時 28.4→30.6°C（整點觀測；06:00 為 25.1°C）
   humidity: 72%→59%（09:00 最低 58%）
-  wind: 南南東風 4.6–6.5 m/s（整點平均風），有觀測的陣風 10.2–12.5 m/s
+  wind: 南南東風 4.6–6.5 m/s（整點平均風；06:00 為東南風 2.8 m/s），陣風 7.1–12.8 m/s（06–11 時）
   precipitation: 0 mm（當日累積至 18:00 為 0.0 mm）
   summary: 無降雨、午前快速升溫、南南東風偏強
-  sourceUrl: https://www.cwa.gov.tw/V8/C/W/OBS_Station.html?ID=C0R58
-  sourceLabel: 中央氣象署 測站觀測資料（南州 C0R580）
-  stationNote: 測站為氣象署南州自動站（C0R580，屏東縣南州鄉，距大鵬灣遊客中心約 4.1 公里），非比賽現場；比賽當天 CODiS 尚未提供資料，這裡是氣象署即時觀測頁的整點數值，之後可能改用 CODiS。
+  sourceUrl: https://codis.cwa.gov.tw/StationData
+  sourceLabel: 中央氣象署 CODiS
+  stationNote: 測站為氣象署南州自動站（C0R580，屏東縣南州鄉，距大鵬灣遊客中心約 4.1 公里），非比賽現場。
   hours:
-    - { time: "06:00", temperature: "25.1", humidity: "84", wind: "東南 2.8", precipitation: "0.0", cloud: "—" }
+    - { time: "06:00", temperature: "25.1", humidity: "84", wind: "東南 2.8", gust: "7.1", precipitation: "0.0", cloud: "—" }
     - { time: "07:00", temperature: "28.4", humidity: "72", wind: "南南東 4.6", gust: "10.2", precipitation: "0.0", cloud: "—" }
-    - { time: "08:00", temperature: "29.5", humidity: "62", wind: "南南東 5.6", precipitation: "0.0", cloud: "—" }
+    - { time: "08:00", temperature: "29.5", humidity: "62", wind: "南南東 5.6", gust: "10.5", precipitation: "0.0", cloud: "—" }
     - { time: "09:00", temperature: "30.1", humidity: "58", wind: "南南東 5.6", gust: "11.3", precipitation: "0.0", cloud: "—" }
     - { time: "10:00", temperature: "30.6", humidity: "59", wind: "南南東 6.5", gust: "12.5", precipitation: "0.0", cloud: "—" }
     - { time: "11:00", temperature: "30.4", humidity: "59", wind: "南南東 6.7", gust: "12.8", precipitation: "0.0", cloud: "—" }
