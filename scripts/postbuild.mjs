@@ -15,7 +15,7 @@ const DIST = path.join(ROOT, 'dist');
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 const { items } = loadContent();
 
-const SPORT = { triathlon: '鐵人三項', running: '路跑', swimming: '游泳', cycling: '自行車', other: '其他' };
+const SPORT = { triathlon: '鐵人三項', running: '路跑', obstacle: '障礙賽', hyrox: 'Hyrox', swimming: '游泳', cycling: '自行車', other: '其他' };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const abs = (p) => site.url + p.replace(/^\/+/, '');
 // 頁面網址一律加結尾斜線（GitHub Pages 會把 /medals 轉址到 /medals/）

@@ -53,7 +53,9 @@ export default function Medals() {
   const stats = useStats(medals);
   const [params, setParams] = useSearchParams();
   const yearFilter = params.get('year') ? Number(params.get('year')) : null;
-  const sportFilter = (params.get('sport') as Sport | null) ?? null;
+  const sportParam = params.get('sport') as Sport | null;
+  // 網址的 sport 若沒有任何獎牌（例如 ?sport=hyrox），視為未篩選，避免空白頁
+  const sportFilter = sportParam && stats.sports.some((s) => s.sport === sportParam) ? sportParam : null;
 
   const setFilter = (key: 'year' | 'sport', value: string | null) => {
     const next = new URLSearchParams(params);

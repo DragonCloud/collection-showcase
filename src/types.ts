@@ -3,7 +3,7 @@
 // ⚠ 展覽站：任何館區都沒有價格、庫存、購買狀態欄位。
 
 export type Section = 'medals' | 'collectibles' | 'kai';
-export type Sport = 'triathlon' | 'running' | 'swimming' | 'cycling' | 'other';
+export type Sport = 'triathlon' | 'running' | 'obstacle' | 'hyrox' | 'swimming' | 'cycling' | 'other';
 export type Visibility = 'public' | 'unlisted' | 'hidden';
 
 interface BaseItem {

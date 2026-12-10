@@ -143,7 +143,7 @@ tags:
 | `notionUrl` | | 只給自己對照；**不會**輸出到網站的任何地方 |
 | `event` | | 賽事名稱，與 name 相同可省略 |
 | `location` | | 地點，例如 `屏東大鵬灣` |
-| `sport` | 獎牌 ✔ | `triathlon` 鐵人三項／`running` 路跑／`swimming` 游泳／`cycling` 自行車／`other` 其他 |
+| `sport` | 獎牌 ✔ | `triathlon` 鐵人三項／`running` 路跑／`obstacle` 障礙賽／`hyrox` Hyrox／`swimming` 游泳／`cycling` 自行車／`other` 其他 |
 | `distance` | | 自由文字：`51.5 km`、`113`、`10K`、`馬拉松`、`標準組`（純數字請加引號，例如 `"113"`） |
 | `finishTime` | | 選填；未填時內頁不顯示成績列。建議加引號，例如 `"2:48:13"` |
 | `maker`、`series` | | 收藏品用（v2 預留） |

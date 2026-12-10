@@ -51,7 +51,7 @@ site.config.mjs          base、url、title（只放不敏感的公開值）
 | `subtitle` | 副標，敘事性文字放這裡 |
 | `event`、`series`、`venue`、`location` | 賽事全名、系列（如 LAVA）、會場（如 大鵬灣）、地點（如 屏東） |
 | `date` | **必填**，`2024-12-01`（也可只寫年或年月） |
-| `sport` | **必填**：`triathlon` / `running` / `swimming` / `cycling` / `other` |
+| `sport` | **必填**：`triathlon` / `running` / `obstacle` / `hyrox` / `swimming` / `cycling` / `other` |
 | `distance` | 如 `標準鐵人 51.5K`；純數字要加引號 |
 | `finishTime`、`splits`（`swim`/`t1`/`bike`/`t2`/`run`） | 時間字串一律加引號，如 `"03:11:49"` |
 | `photos` | 至少一張，第一張是封面；依序 front、back、front-cutout、back-cutout、poster |

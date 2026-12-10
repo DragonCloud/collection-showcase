@@ -3,11 +3,13 @@ import type { Section, Sport } from '../types';
 export const SPORT_LABELS: Record<Sport, string> = {
   triathlon: '鐵人三項',
   running: '路跑',
+  obstacle: '障礙賽',
+  hyrox: 'Hyrox',
   swimming: '游泳',
   cycling: '自行車',
   other: '其他',
 };
-export const SPORT_ORDER: Sport[] = ['triathlon', 'running', 'swimming', 'cycling', 'other'];
+export const SPORT_ORDER: Sport[] = ['triathlon', 'running', 'obstacle', 'hyrox', 'swimming', 'cycling', 'other'];
 
 export const SECTION_LABELS: Record<Section, string> = {
   medals: '獎牌櫃',

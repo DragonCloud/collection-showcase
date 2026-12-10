@@ -18,7 +18,7 @@ export const CONTENT_DIR = path.join(ROOT, 'content');
 export const PUBLIC_DIR = path.join(ROOT, 'public');
 
 export const SECTIONS = ['medals', 'collectibles', 'kai'];
-export const SPORTS = ['triathlon', 'running', 'swimming', 'cycling', 'other'];
+export const SPORTS = ['triathlon', 'running', 'obstacle', 'hyrox', 'swimming', 'cycling', 'other'];
 export const VISIBILITIES = ['public', 'unlisted', 'hidden'];
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -262,7 +262,7 @@ export function loadContent() {
 
       if (section === 'medals') {
         const sport = toStr(fm.sport);
-        if (!sport) err('獎牌缺少必填欄位 sport（triathlon | running | swimming | cycling | other）');
+        if (!sport) err('獎牌缺少必填欄位 sport（triathlon | running | obstacle | hyrox | swimming | cycling | other）');
         else if (!SPORTS.includes(sport)) err(`sport「${sport}」只能是 ${SPORTS.join(' | ')}`);
         Object.assign(item, {
           event: toStr(fm.event),
