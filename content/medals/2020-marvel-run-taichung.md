@@ -1,7 +1,7 @@
 ---
 id: 2020-marvel-run-taichung
 section: medals
-name: 2020 Marvel Run 9K 台中場
+name: 2020 Marvel Run 台中場
 subtitle: 2020 台中 MARVEL RUN・挑戰組 9K
 event: MARVEL RUN-Find Your Power 漫威路跑 釋放你的無限之力 台中場
 series: Marvel Run

@@ -1,7 +1,7 @@
 ---
 id: 2026-zepro-run-hsinchu
 section: medals
-name: 2026 ZEPRO RUN 半馬 新竹場
+name: 2026 ZEPRO RUN 新竹場
 subtitle: 2026 新竹 ZEPRO RUN・半程馬拉松
 event: 2026 ZEPRO RUN 全國半程馬拉松 新竹場
 series: ZEPRO RUN
