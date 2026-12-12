@@ -17,6 +17,8 @@ export default function ExhibitStage({ item }: { item: ExhibitItem }) {
   const [current, setCurrent] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const uid = useId();
+  // Kai 作品依照片原始比例顯示（不裁切）；獎牌與其他館區維持方形展台
+  const natural = item.section === 'kai';
   const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ photos: null, model: null });
 
   const kind: ModelKind = item.model ? 'custom' : item.section === 'medals' ? 'medal-placeholder' : 'card-placeholder';
@@ -72,14 +74,14 @@ export default function ExhibitStage({ item }: { item: ExhibitItem }) {
         <button
           type="button"
           onClick={() => setLightbox(current)}
-          className="group relative block aspect-square w-full overflow-hidden bg-ink-850 ring-1 ring-line/50"
+          className={`group relative block w-full overflow-hidden bg-ink-850 ring-1 ring-line/50 ${natural ? '' : 'aspect-square'}`}
           aria-label={`放大檢視：${item.name} 照片 ${current + 1}`}
         >
           <img
             key={item.photos[current]}
             src={asset(item.photos[current])}
             alt={`${item.name}，照片 ${current + 1}`}
-            className="size-full animate-fade-in object-contain"
+            className={`animate-fade-in ${natural ? 'mx-auto block h-auto max-h-[80vh] w-auto max-w-full' : 'size-full object-contain'}`}
           />
           <span className="absolute bottom-3 right-3 rounded-full border border-line bg-ink-900/80 px-3 py-1 text-xs text-paper-dim opacity-80 transition group-hover:opacity-100">
             放大檢視
