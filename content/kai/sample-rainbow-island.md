@@ -9,7 +9,6 @@ size: 38 × 27 cm
 photos:
   - /media/kai/sample-rainbow-island/front.webp
   - /media/kai/sample-rainbow-island/detail.webp
-type: 畫作
 visibility: hidden
 tags:
   - 畫作

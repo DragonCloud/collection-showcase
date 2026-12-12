@@ -24,7 +24,6 @@ export default function KaiDetail() {
   const rows: [string, string | undefined][] = [
     ['日期', formatDate(work.date)],
     ['類型', work.type],
-    ['類型', work.type],
     ['媒材', work.medium],
     ['尺寸', work.size],
   ];

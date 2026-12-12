@@ -20,7 +20,6 @@ export const PUBLIC_DIR = path.join(ROOT, 'public');
 export const SECTIONS = ['medals', 'collectibles', 'kai'];
 export const SPORTS = ['triathlon', 'running', 'obstacle', 'hyrox', 'swimming', 'cycling', 'other'];
 export const KAI_TYPES = ['畫作', '卡片', '手作', '紀念物', '其他'];
-export const KAI_TYPES = ['畫作', '卡片', '手作', '紀念物', '其他'];
 export const VISIBILITIES = ['public', 'unlisted', 'hidden'];
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

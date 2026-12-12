@@ -9,7 +9,6 @@ size: 約 12 cm
 photos:
   - /media/kai/sample-clay-car/front.webp
   - /media/kai/sample-clay-car/side.webp
-type: 手作
 visibility: hidden
 tags:
   - 立體作品
