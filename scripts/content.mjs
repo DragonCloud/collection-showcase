@@ -19,6 +19,8 @@ export const PUBLIC_DIR = path.join(ROOT, 'public');
 
 export const SECTIONS = ['medals', 'collectibles', 'kai'];
 export const SPORTS = ['triathlon', 'running', 'obstacle', 'hyrox', 'swimming', 'cycling', 'other'];
+export const KAI_TYPES = ['畫作', '卡片', '手作', '紀念物', '其他'];
+export const KAI_TYPES = ['畫作', '卡片', '手作', '紀念物', '其他'];
 export const VISIBILITIES = ['public', 'unlisted', 'hidden'];
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -34,7 +36,7 @@ const KNOWN_KEYS = new Set([
   // 收藏品（v2 預留）；series 也給獎牌當賽事系列用
   'maker', 'series',
   // Kai 作品
-  'medium', 'size',
+  'medium', 'size', 'type', 'title',
 ]);
 
 /** 任何館區都禁止的欄位：價格、庫存、購買狀態 */
@@ -205,7 +207,7 @@ export function loadContent() {
       const declaredSection = toStr(fm.section) ?? section;
       if (declaredSection !== section) err(`section「${declaredSection}」與所在資料夾「${section}」不符`);
 
-      const name = toStr(fm.name);
+      const name = toStr(fm.name) ?? (section === 'kai' ? toStr(fm.title) : undefined);
       if (!name) err('缺少必填欄位 name（展出名稱）');
 
       let date = toStr(fm.date);
@@ -284,7 +286,11 @@ export function loadContent() {
       } else if (section === 'collectibles') {
         Object.assign(item, { maker: toStr(fm.maker), series: toStr(fm.series) });
       } else if (section === 'kai') {
-        Object.assign(item, { medium: toStr(fm.medium), size: toStr(fm.size) });
+        const kaiType = toStr(fm.type);
+        if (!kaiType) err(`Kai 作品缺少必填欄位 type（${KAI_TYPES.join(' | ')}）`);
+        else if (!KAI_TYPES.includes(kaiType)) err(`type「${kaiType}」只能是 ${KAI_TYPES.join(' | ')}`);
+        if (!date) err('Kai 作品缺少必填欄位 date（YYYY-MM-DD）');
+        Object.assign(item, { type: KAI_TYPES.includes(kaiType) ? kaiType : '其他', medium: toStr(fm.medium), size: toStr(fm.size) });
         for (const re of KAI_TEXT_PATTERNS) {
           if (re.test(textOf(item))) {
             err(`Kai 作品內容疑似包含年齡、學校或生日等可識別資訊（符合 ${re}），請改寫；公開內容只稱「Kai」`);

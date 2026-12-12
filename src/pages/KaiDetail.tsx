@@ -9,7 +9,7 @@ import { useDocumentMeta } from '../lib/useDocumentMeta';
 import type { KaiItem } from '../types';
 import NotFound from './NotFound';
 
-// ⚠ 隱私：只顯示名稱、日期、媒材、尺寸、照片與故事；沒有年齡、學校、地點欄位，也不得新增。
+// ⚠ 隱私：只顯示名稱、日期、類型、媒材、尺寸、照片與故事；沒有年齡、學校、地點欄位，也不得新增。
 export default function KaiDetail() {
   const { id } = useParams();
   const work = findItem<KaiItem>('kai', id);
@@ -23,6 +23,8 @@ export default function KaiDetail() {
 
   const rows: [string, string | undefined][] = [
     ['日期', formatDate(work.date)],
+    ['類型', work.type],
+    ['類型', work.type],
     ['媒材', work.medium],
     ['尺寸', work.size],
   ];

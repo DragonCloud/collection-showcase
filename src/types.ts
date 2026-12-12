@@ -86,8 +86,14 @@ export interface CollectibleItem extends BaseItem {
   series?: string;
 }
 
+export type KaiType = '畫作' | '卡片' | '手作' | '紀念物' | '其他';
+
+export type KaiType = '畫作' | '卡片' | '手作' | '紀念物' | '其他';
+
 export interface KaiItem extends BaseItem {
   section: 'kai';
+  type?: KaiType;
+  type: KaiType;
   medium?: string;
   size?: string;
 }

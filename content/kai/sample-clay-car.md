@@ -2,13 +2,15 @@
 id: sample-clay-car
 section: kai
 name: 示例：黏土小車
+type: 手作
 date: 2026-03
 medium: 輕黏土
 size: 約 12 cm
 photos:
   - /media/kai/sample-clay-car/front.webp
   - /media/kai/sample-clay-car/side.webp
-visibility: public
+type: 手作
+visibility: hidden
 tags:
   - 立體作品
 ---

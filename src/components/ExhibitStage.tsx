@@ -27,7 +27,7 @@ export default function ExhibitStage({ item }: { item: ExhibitItem }) {
     if (t === 'model') setModelMounted(true);
   };
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    if (hasModelTab && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
       e.preventDefault();
       const next: Tab = tab === 'photos' ? 'model' : 'photos';
       select(next);
@@ -35,14 +35,16 @@ export default function ExhibitStage({ item }: { item: ExhibitItem }) {
     }
   };
 
+  // Kai 作品只有少數有 3D 模型；沒有 glb 就不顯示 3D 分頁
+  const hasModelTab = item.section !== 'kai' || !!item.model;
   const tabs: { id: Tab; label: string }[] = [
     { id: 'photos', label: `照片（${item.photos.length}）` },
-    { id: 'model', label: item.model ? '3D 模型' : '3D 展位' },
+    ...(hasModelTab ? [{ id: 'model' as Tab, label: item.model ? '3D 模型' : '3D 展位' }] : []),
   ];
 
   return (
     <div>
-      <div role="tablist" aria-label="展示方式" className="mb-3 flex gap-1 border-b border-line/60">
+      <div role="tablist" aria-label="展示方式" hidden={tabs.length < 2} className="mb-3 flex gap-1 border-b border-line/60">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -104,6 +106,7 @@ export default function ExhibitStage({ item }: { item: ExhibitItem }) {
         )}
       </div>
 
+      {hasModelTab && (
       <div id={`${uid}-panel-model`} role="tabpanel" aria-labelledby={`${uid}-tab-model`} hidden={tab !== 'model'}>
         {modelMounted && (
           <ModelStage
@@ -115,6 +118,7 @@ export default function ExhibitStage({ item }: { item: ExhibitItem }) {
           />
         )}
       </div>
+      )}
 
       {lightbox !== null && (
         <Lightbox

@@ -2,14 +2,15 @@
 id: sample-rainbow-island
 section: kai
 name: 示例：彩虹島嶼
+type: 畫作
 date: 2025-06
 medium: 蠟筆、水彩
 size: 38 × 27 cm
 photos:
   - /media/kai/sample-rainbow-island/front.webp
   - /media/kai/sample-rainbow-island/detail.webp
-featured: true
-visibility: public
+type: 畫作
+visibility: hidden
 tags:
   - 畫作
 ---

@@ -22,7 +22,7 @@ export default function ExhibitCard({
     if (item.distance) meta.push(item.distance);
   } else {
     if (item.date) meta.push(formatDate(item.date));
-    if (item.section === 'kai' && item.medium) meta.push(item.medium);
+    if (item.section === 'kai') meta.push(item.type);
   }
 
   return (
