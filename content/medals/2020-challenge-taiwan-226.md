@@ -20,7 +20,6 @@ splits:
   bike: "6:32:23"
   t2: "00:17:02"
   run: "6:23:57"
-personalBest: true
 photos:
   - /media/medals/2020-challenge-taiwan-226/front.webp
   - /media/medals/2020-challenge-taiwan-226/front-cutout.webp
