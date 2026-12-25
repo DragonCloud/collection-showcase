@@ -61,21 +61,22 @@ export function Ridge({ hero }: { hero: Records['hero'] }) {
           const t = dateMs(a.date);
           const left = pct(t);
           const top = H - (valueAt(a.date) / max) * H;
+          const atStart = left < 8;
           return (
             <div
               key={a.date}
               className="pointer-events-none absolute text-white"
-              style={{ left: `${left}%`, top: top - 58, transform: left < 3 ? 'none' : 'translateX(-50%)' }}
+              style={{ left: atStart ? `max(${left}%, 6px)` : `${left}%`, top: top - 58, transform: atStart ? 'none' : 'translateX(-50%)' }}
             >
-              <p className="whitespace-nowrap text-[0.72rem] font-bold leading-tight sm:text-xs">{a.label}</p>
+              <p className={`whitespace-nowrap text-[0.72rem] font-bold leading-tight sm:text-xs ${atStart ? 'text-left' : ''}`}>{a.label}</p>
               <p className="whitespace-nowrap text-[0.65rem] leading-tight text-white/80 sm:text-[0.7rem]">{a.sub}</p>
-              <span className="mx-auto mt-1 block h-[22px] w-px bg-white" style={left < 3 ? { marginLeft: 2 } : undefined} />
+              <span className={`mt-1 block h-[22px] w-px bg-white ${atStart ? '' : 'mx-auto'}`} />
             </div>
           );
         })}
-        <div className="pointer-events-none absolute text-rec-yellow" style={{ left: '100%', top: H - (hero.now.value / max) * H - 64, transform: 'translateX(-100%)' }}>
-          <p className="whitespace-nowrap pr-2 text-right text-xs font-bold">現在</p>
-          <span className="ml-auto mr-0 block h-[44px] w-px bg-rec-yellow" />
+        <div className="pointer-events-none absolute text-rec-yellow" style={{ right: 6, top: H - (hero.now.value / max) * H - 64 }}>
+          <p className="whitespace-nowrap text-right text-xs font-bold">現在</p>
+          <span className="ml-auto block h-[44px] w-px bg-rec-yellow" />
         </div>
       </div>
       <div className="relative h-8 border-t border-white/40 text-[0.7rem] text-white/85">
@@ -222,7 +223,7 @@ export function LongRunChart({ data }: { data: Records['longRun'] }) {
         <g key={i}>
           <circle cx={X(p.year)} cy={Y(p.seconds)} r="4.5" fill="#ff5436" />
           {'label' in p && p.label && (
-            <text x={X(p.year) + (p.year < 2022 ? 10 : 12)} y={Y(p.seconds) + (p.year < 2022 ? 4 : -10)} fontSize="14" fontWeight="800" fill="#0b1b3f">{p.label}</text>
+            <text x={X(p.year) + (p.year < 2022 ? 20 : 12)} y={Y(p.seconds) + (p.year < 2022 ? 5 : -10)} fontSize="14" fontWeight="800" fill="#0b1b3f">{p.label}</text>
           )}
         </g>
       ))}
@@ -295,10 +296,10 @@ export function Heatmap({ months }: { months: Records['months'] }) {
   const years = [...new Set(Object.keys(months).map((m) => m.slice(0, 4)))];
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[440px] border-separate border-spacing-1 text-xs text-white/80 sm:border-spacing-1.5" aria-label="每年每月的耐力小時數">
+      <table className="w-full table-fixed border-separate border-spacing-[3px] text-[0.65rem] text-white/80 sm:min-w-[440px] sm:border-spacing-1.5 sm:text-xs" aria-label="每年每月的耐力小時數">
         <thead>
           <tr>
-            <th className="w-10" />
+            <th className="w-9 sm:w-10" />
             {Array.from({ length: 12 }, (_, i) => (
               <th key={i} scope="col" className="pb-1 text-center font-normal">{i + 1}</th>
             ))}
@@ -307,7 +308,7 @@ export function Heatmap({ months }: { months: Records['months'] }) {
         <tbody>
           {years.map((y) => (
             <tr key={y}>
-              <th scope="row" className="pr-2 text-left font-normal">{y}</th>
+              <th scope="row" className="pr-1 text-left font-normal sm:pr-2">{y}</th>
               {Array.from({ length: 12 }, (_, i) => {
                 const key = `${y}-${String(i + 1).padStart(2, '0')}`;
                 const v = months[key as keyof typeof months] as number | undefined;

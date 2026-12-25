@@ -234,17 +234,120 @@ export default function Records() {
         </div>
       </section>
 
+      {/* 8b. 次數少一些，每次短很多 */}
+      <section id="frequency" className="scroll-mt-4 bg-[#eef3ff] py-16" aria-labelledby="rec-frequency">
+        <div className={wrap}>
+          <h2 id="rec-frequency" className="text-3xl font-black leading-tight sm:text-4xl">{r.frequency.title}</h2>
+          <div className="mt-8 overflow-x-auto rounded-lg bg-white">
+            <table className="w-full text-right text-[0.8rem] tabular-nums sm:text-sm">
+              <thead>
+                <tr className="border-b border-rec-navy/20 align-bottom">
+                  {r.frequency.columns.map((h, i) => (
+                    <th key={h} scope="col" className={`px-2 py-3 text-[0.72rem] font-bold leading-tight sm:px-4 sm:text-sm ${i === 0 ? 'text-left' : ''}`}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {r.frequency.rows.map((row) => (
+                  <tr key={row[0]} className="border-b border-rec-navy/10 last:border-0">
+                    <th scope="row" className="px-2 py-2.5 text-left font-bold sm:px-4">{row[0]}</th>
+                    {row.slice(1).map((v, i) => (
+                      <td key={i} className={`px-2 sm:px-4 ${i === 1 ? 'font-bold text-rec-blue' : ''}`}>{v}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-5 max-w-[680px] text-[0.9rem] leading-relaxed text-rec-navy/80">{r.frequency.note}</p>
+        </div>
+      </section>
+
+      {/* 8c. 總結與訓練建議 */}
+      <section id="plan" className="scroll-mt-4 bg-white py-16" aria-labelledby="rec-plan">
+        <div className={wrap}>
+          <h2 id="rec-plan" className="text-3xl font-black leading-tight sm:text-4xl">{r.plan.title}</h2>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {r.plan.summary.map((x, i) => (
+              <li key={x.label} className={`rounded-lg p-5 ${['bg-[#eef3ff]', 'bg-rec-yellow', 'bg-[#ffe9e3]'][i % 3]}`}>
+                <p className="text-lg font-black">{x.label}</p>
+                <p className="mt-2 text-[0.9rem] leading-relaxed">{x.text}</p>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-14 text-2xl font-black">{r.plan.scheduleTitle}</h3>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-0 text-left text-sm md:min-w-[640px]">
+              <thead className="hidden md:table-header-group">
+                <tr className="border-b-2 border-rec-navy">
+                  {r.plan.scheduleColumns.map((h) => (
+                    <th key={h} scope="col" className="py-2 pr-4 font-bold">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {r.plan.schedule.map((row) => (
+                  <tr key={row[0]} className="block border-b border-rec-navy/15 py-3 md:table-row md:py-0">
+                    {row.map((c, i) => (
+                      <td key={i} className={`block py-0.5 pr-4 md:table-cell md:py-3 md:align-top ${i === 0 ? 'font-bold text-rec-blue' : ''}`}>
+                        <span className="mr-2 text-xs font-bold text-rec-navy/55 md:hidden">{r.plan.scheduleColumns[i]}</span>
+                        {c}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-[0.95rem] font-bold leading-relaxed">{r.plan.weekly}</p>
+
+          <div className="mt-12 grid gap-10 md:grid-cols-2">
+            <div>
+              <h3 className="text-2xl font-black">{r.plan.safetyTitle}</h3>
+              <ul className="mt-4 list-disc space-y-2.5 pl-5 text-[0.92rem] leading-relaxed marker:text-rec-coral">
+                {r.plan.safety.map((x, i) => (
+                  <li key={i}>
+                    {'link' in x && x.link ? (
+                      <>
+                        {x.before}
+                        <a href={x.link.href} target="_blank" rel="noopener noreferrer" className="font-bold text-rec-blue underline underline-offset-2">{x.link.text}</a>
+                        {x.after}
+                      </>
+                    ) : (
+                      x.text
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-2xl font-black">{r.plan.checkpointsTitle}</h3>
+              <ul className="mt-4 space-y-3 text-[0.92rem] leading-relaxed">
+                {r.plan.checkpoints.map((c) => (
+                  <li key={c} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-1 inline-block size-4 shrink-0 rounded-[3px] border-2 border-rec-navy" />
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <p className="mt-12 border-t border-rec-navy/15 pt-5 text-sm text-rec-navy/70">{r.plan.disclaimer}</p>
+        </div>
+      </section>
+
       {/* 9. 每年數字、怎麼算、留意 */}
       <section className="bg-[#e8eefd] py-12" aria-label="資料說明">
         <div className={`${wrap} space-y-8`}>
           <details open className="border-t border-rec-navy/15 pt-5">
             <summary className="cursor-pointer text-[0.95rem] font-bold">每年數字</summary>
             <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[560px] text-right text-sm tabular-nums">
+              <table className="w-full text-right text-[0.7rem] tabular-nums sm:text-sm">
                 <thead>
                   <tr className="border-b border-rec-navy/20">
                     {['年', '總時數', '騎車', '跑步', '游泳', '跑步公里', '次數', '活動天數'].map((h, i) => (
-                      <th key={h} scope="col" className={`py-2 font-bold ${i === 0 ? 'text-left' : ''}`}>{h}</th>
+                      <th key={h} scope="col" className={`py-2 pl-1 font-bold leading-tight ${i === 0 ? 'text-left' : ''}`}>{h}</th>
                     ))}
                   </tr>
                 </thead>

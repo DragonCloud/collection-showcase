@@ -314,6 +314,8 @@ function update() {
     },
     method: stat.method.map((s) => s.replace('{firstDate}', frozen.firstDate.replaceAll('-', '/').replace(/\/0/g, '/')).replace('{dataThrough}', dataThrough.slice(0, 10).replaceAll('-', '/').replace(/\/0/g, '/')).replace('{rawCount}', (frozen.counts.raw + rawCount).toLocaleString('en-US')).replace('{dupCount}', String(frozen.counts.dup + dupCount)).replace('{count}', count.toLocaleString('en-US'))),
     caveats: stat.caveats,
+    frequency: stat.frequency,
+    plan: stat.plan,
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(out) + '\n');
