@@ -20,6 +20,13 @@
   --color-bronze-deep: #8a6440;
   --color-gold: #dcc08a;
 
+  /* 運動紀錄館區：亮色雜誌風 */
+  --color-rec-blue: #0b50d8;
+  --color-rec-yellow: #ffd240;
+  --color-rec-navy: #0b1b3f;
+  --color-rec-coral: #ff5436;
+  --color-rec-teal: #12a594;
+
   --font-sans: 'Noto Sans TC', system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   --font-serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
 
@@ -112,6 +119,24 @@
   .story img {
     @apply my-6 w-full rounded-sm;
   }
+}
+
+/* 運動紀錄：標題與數字用較粗的黑體，覆蓋展示櫃預設的宣紙襯線標題 */
+.records h1,
+.records h2,
+.records h3 {
+  font-family: var(--font-sans);
+  letter-spacing: 0.01em;
+}
+.records {
+  line-height: 1.7;
+}
+.records .rec-num {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 model-viewer {

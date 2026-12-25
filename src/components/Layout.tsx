@@ -4,6 +4,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 const NAV = [
   { to: '/medals', label: '獎牌櫃' },
   { to: '/kai', label: 'Kai 的作品' },
+  { to: '/records', label: '運動紀錄' },
   { to: '/collectibles', label: '收藏品', note: '即將開館' },
 ];
 

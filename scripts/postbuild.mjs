@@ -52,6 +52,7 @@ const pages = [
   { route: '/', image: firstMedal?.photos[0] },
   { route: '/medals', title: '獎牌櫃', description: '完賽獎牌的展牆與賽事年鑑：依年份、運動類型整理每一場比賽。', image: firstMedal?.photos[0] },
   { route: '/kai', title: 'Kai 的作品', description: 'Kai 的畫作與手作，為孩子留下的小小作品集。' },
+  { route: '/records', title: '運動紀錄', description: 'Eason 的運動紀錄：游泳、騎車、跑步時數的 7 年半軌跡、比賽成績與每週進度。' },
   { route: '/collectibles', title: '收藏品・即將開館', description: '模型與成品的展櫃正在佈置中，即將開館。' },
 ];
 for (const it of items) {
