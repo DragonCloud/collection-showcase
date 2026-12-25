@@ -7,7 +7,7 @@ import KaiList from './pages/KaiList';
 import MedalDetail from './pages/MedalDetail';
 import Medals from './pages/Medals';
 import NotFound from './pages/NotFound';
-import Records from './pages/Records';
+import RecordsEmbed from './pages/RecordsEmbed';
 
 // 所有路由都在 base /collection-showcase/ 之下（見 main.tsx 的 basename）
 export default function App() {
@@ -19,7 +19,7 @@ export default function App() {
         <Route path="medals/:id" element={<MedalDetail />} />
         <Route path="kai" element={<KaiList />} />
         <Route path="kai/:id" element={<KaiDetail />} />
-        <Route path="records" element={<Records />} />
+        <Route path="records" element={<RecordsEmbed />} />
         <Route path="collectibles" element={<CollectiblesComingSoon />} />
         <Route path="collectibles/:id" element={<CollectibleDetail />} />
         <Route path="*" element={<NotFound />} />
