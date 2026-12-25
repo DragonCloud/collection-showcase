@@ -33,7 +33,7 @@ export function Ridge({ hero }: { hero: Records['hero'] }) {
   const valueAt = (date: string) => hero.series[Math.min(n - 1, Math.max(0, Math.round((dateMs(date) - t0) / DAY)))];
   const pct = (t: number) => (xOf(t) / W) * 100;
   return (
-    <div className="relative mt-10 select-none">
+    <div className="relative mt-24 select-none sm:mt-10">
       <div className="relative h-[300px]">
         <svg
           viewBox={`0 0 ${W} ${H}`}
@@ -66,7 +66,7 @@ export function Ridge({ hero }: { hero: Records['hero'] }) {
             <div
               key={a.date}
               className="pointer-events-none absolute text-white"
-              style={{ left: atStart ? `max(${left}%, 6px)` : `${left}%`, top: top - 58, transform: atStart ? 'none' : 'translateX(-50%)' }}
+              style={{ left: atStart ? `max(${left}%, 8px)` : `${left}%`, top: top - 58, transform: atStart ? 'none' : 'translateX(-50%)' }}
             >
               <p className={`whitespace-nowrap text-[0.72rem] font-bold leading-tight sm:text-xs ${atStart ? 'text-left' : ''}`}>{a.label}</p>
               <p className="whitespace-nowrap text-[0.65rem] leading-tight text-white/80 sm:text-[0.7rem]">{a.sub}</p>
