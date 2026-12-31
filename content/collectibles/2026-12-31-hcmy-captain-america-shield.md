@@ -9,6 +9,8 @@ photos:
   - /media/collectibles/2026-12-31-hcmy-captain-america-shield/front.webp
   - /media/collectibles/2026-12-31-hcmy-captain-america-shield/front-2.webp
   - /media/collectibles/2026-12-31-hcmy-captain-america-shield/back.webp
+model: /models/2026-12-31-hcmy-captain-america-shield.glb
+modelPoster: /media/collectibles/2026-12-31-hcmy-captain-america-shield/display.webp
 visibility: public
 tags:
   - 成品

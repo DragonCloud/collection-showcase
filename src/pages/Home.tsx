@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import ExhibitCard from '../components/ExhibitCard';
 import { asset } from '../lib/asset';
-import { featured, publicKai, publicMedals } from '../lib/content';
+import { featured, publicCollectibles, publicKai, publicMedals } from '../lib/content';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 
 export default function Home() {
   useDocumentMeta({});
   const medals = publicMedals();
   const kai = publicKai();
+  const collectibles = publicCollectibles();
   const picks = featured();
   const years = medals.map((m) => m.year).filter((y): y is number => !!y);
   const span = years.length ? `${Math.min(...years)}–${Math.max(...years)}` : '';
@@ -22,7 +23,7 @@ export default function Home() {
         </h1>
         <p className="mt-6 max-w-xl text-pretty text-paper-dim">
           一間小小的私人陳列室。第一櫃展出完賽獎牌，每一面都記著一段路；
-          另一側是 Kai 的作品；模型與成品的展櫃正在佈置中。
+          另一側是 Kai 的作品；還有一座收藏品展櫃，放著模型與成品。
         </p>
       </section>
 
@@ -81,12 +82,13 @@ export default function Home() {
           </Link>
           <Link
             to="/collectibles"
-            className="group flex flex-col justify-between border border-dashed border-line p-7 transition hover:border-bronze/70"
+            className="group flex flex-col justify-between bg-ink-850 p-7 ring-1 ring-line/60 transition hover:ring-bronze/70"
           >
-            <p className="label-caps text-paper-mute">下一座展櫃</p>
+            <p className="label-caps">收藏品</p>
             <div className="mt-6">
-              <h2 className="text-2xl text-paper-dim group-hover:text-paper">收藏品</h2>
-              <p className="mt-2 text-sm text-paper-mute">模型與成品 · 即將開館</p>
+              <h2 className="text-2xl text-paper group-hover:text-gold">收藏品</h2>
+              <p className="mt-2 text-sm text-paper-dim">模型與成品，一件一件收進來的收藏。</p>
+              <p className="mt-4 text-xs tracking-widest text-paper-mute">{collectibles.length} 件展出</p>
             </div>
           </Link>
         </div>

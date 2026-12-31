@@ -4,7 +4,7 @@ import { asset } from './asset';
 const SITE_TITLE = '收藏展示櫃';
 const SITE_URL = 'https://dragoncloud.github.io/collection-showcase/';
 export const SITE_DESCRIPTION =
-  'Eason 的個人線上收藏展覽：完賽獎牌、Kai 的作品，以及即將開館的收藏品展櫃。個人收藏展覽，非賣品。';
+  'Eason 的個人線上收藏展覽：完賽獎牌、Kai 的作品，以及收藏品展櫃。個人收藏展覽，非賣品。';
 
 function setMeta(attr: 'name' | 'property', key: string, value: string | null) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
