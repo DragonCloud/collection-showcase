@@ -5,7 +5,7 @@ const NAV = [
   { to: '/medals', label: '獎牌櫃' },
   { to: '/kai', label: 'Kai 的作品' },
   { to: '/records', label: '運動紀錄' },
-  { to: '/collectibles', label: '收藏品', note: '即將開館' },
+  { to: '/collectibles', label: '收藏品' },
 ];
 
 function ScrollToTop() {
@@ -45,7 +45,6 @@ export default function Layout() {
                     }
                   >
                     {n.label}
-                    {n.note && <span className="text-[0.7rem] tracking-wider text-paper-mute">{n.note}</span>}
                   </NavLink>
                 </li>
               ))}

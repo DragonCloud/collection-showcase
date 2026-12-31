@@ -1,6 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
-import { CollectibleDetail, CollectiblesComingSoon } from './pages/Collectibles';
+import { CollectibleDetail, CollectiblesList } from './pages/Collectibles';
 import Home from './pages/Home';
 import KaiDetail from './pages/KaiDetail';
 import KaiList from './pages/KaiList';
@@ -20,7 +20,7 @@ export default function App() {
         <Route path="kai" element={<KaiList />} />
         <Route path="kai/:id" element={<KaiDetail />} />
         <Route path="records" element={<RecordsEmbed />} />
-        <Route path="collectibles" element={<CollectiblesComingSoon />} />
+        <Route path="collectibles" element={<CollectiblesList />} />
         <Route path="collectibles/:id" element={<CollectibleDetail />} />
         <Route path="*" element={<NotFound />} />
       </Route>

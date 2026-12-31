@@ -1,5 +1,5 @@
 import allItems from 'virtual:collection-content';
-import type { ExhibitItem, KaiItem, MedalItem, Section } from '../types';
+import type { CollectibleItem, ExhibitItem, KaiItem, MedalItem, Section } from '../types';
 
 // 可見性規則（hidden 在建置時就已排除，不會進到這裡）：
 // - public：正常出現在列表、首頁、精選、統計與相關推薦。
@@ -21,6 +21,7 @@ export function listed<T extends ExhibitItem = ExhibitItem>(section: Section): T
 }
 
 export const publicMedals = (): MedalItem[] => listed<MedalItem>('medals');
+export const publicCollectibles = (): CollectibleItem[] => listed<CollectibleItem>('collectibles');
 export const publicKai = (): KaiItem[] => listed<KaiItem>('kai');
 
 /** 直接以網址開啟：public 與 unlisted 都找得到 */

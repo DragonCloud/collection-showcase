@@ -3,38 +3,51 @@ import Breadcrumb from '../components/Breadcrumb';
 import ExhibitStage from '../components/ExhibitStage';
 import RelatedRow from '../components/RelatedRow';
 import Story from '../components/Story';
-import { findItem } from '../lib/content';
+import { asset } from '../lib/asset';
+import { findItem, itemPath, publicCollectibles } from '../lib/content';
 import { formatDate } from '../lib/format';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
 import type { CollectibleItem } from '../types';
 import NotFound from './NotFound';
 
-/** /collectibles：下一座展櫃的預告頁（v1 不放任何示範商品） */
-export function CollectiblesComingSoon() {
-  useDocumentMeta({ title: '收藏品・即將開館', description: '模型與成品的展櫃正在佈置中，即將開館。' });
+/** /collectibles：收藏品列表（只列 public） */
+export function CollectiblesList() {
+  useDocumentMeta({ title: '收藏品', description: '模型與成品的收藏展櫃：每一件的照片與入手的故事。' });
+  const works = [...publicCollectibles()].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.id.localeCompare(b.id));
   return (
-    <div className="mx-auto max-w-3xl px-5 py-20 text-center sm:px-8 sm:py-28">
-      <p className="label-caps">下一座展櫃</p>
-      <h1 className="mt-4 text-3xl text-paper sm:text-4xl">收藏品 · 即將開館</h1>
-      <p className="mx-auto mt-6 max-w-lg text-pretty text-paper-dim">
-        模型與成品的展櫃正在佈置中。先拍照、整理，並寫下每一件的故事；開館後會在這裡陳列。
-      </p>
-
-      {/* 空展櫃的線條示意 */}
-      <div aria-hidden className="mx-auto mt-14 grid max-w-md grid-cols-3 gap-3">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="aspect-[3/4] border border-dashed border-line/80" />
-        ))}
-      </div>
-
-      <div className="mt-14 flex justify-center gap-6 text-sm">
-        <Link to="/medals" className="text-gold hover:underline">
-          先去看獎牌櫃 →
-        </Link>
-        <Link to="/" className="text-paper-mute hover:text-paper">
-          回到首頁
-        </Link>
-      </div>
+    <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <header className="animate-fade-in py-14 sm:py-20">
+        <p className="label-caps">模型館</p>
+        <h1 className="mt-3 text-3xl text-paper sm:text-4xl">收藏品</h1>
+        <p className="mt-4 max-w-xl text-pretty text-paper-dim">模型與成品的展櫃。每一件都拍下照片，也把入手的故事一起記下來。</p>
+      </header>
+      {works.length ? (
+        <ul className="grid grid-cols-2 gap-x-5 gap-y-10 pb-16 sm:grid-cols-3 lg:grid-cols-4">
+          {works.map((w) => (
+            <li key={w.id}>
+              <Link to={itemPath(w)} className="group block">
+                <div className="aspect-square overflow-hidden bg-ink-850 ring-1 ring-line/50">
+                  <img
+                    src={asset(w.photos[0])}
+                    alt={w.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <p className="mt-3 text-xs tracking-wider text-paper-mute">
+                  {[formatDate(w.date), w.maker].filter(Boolean).join(' · ')}
+                </p>
+                <h2 className="mt-1 text-balance break-keep font-serif text-lg text-paper transition-colors group-hover:text-gold">
+                  {w.name}
+                </h2>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="pb-16 text-paper-mute">展品整理中。</p>
+      )}
     </div>
   );
 }
