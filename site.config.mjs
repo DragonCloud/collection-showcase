@@ -6,6 +6,6 @@ export const site = {
   /** 正式公開網址（結尾有斜線） */
   url: 'https://dragoncloud.github.io/collection-showcase/',
   title: '收藏展示櫃',
-  description: 'Eason 的個人線上收藏展覽：完賽獎牌、Kai 的作品，以及即將開館的收藏品展櫃。個人收藏展覽，非賣品。',
+  description: 'Eason 的個人線上收藏展覽：完賽獎牌、Kai 的作品，以及收藏品展櫃。個人收藏展覽，非賣品。',
   lang: 'zh-Hant',
 };
